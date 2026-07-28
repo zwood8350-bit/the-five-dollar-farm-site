@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Place an Order — The Five Dollar Farm</title>
+<meta name="description" content="Order fresh produce from The Five Dollar Farm — every item $5." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap container">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#F2B705" stroke="#3B2A1E" stroke-width="2.5"/>
+        <path d="M24 34C24 34 14 28.5 14 20.5C14 16.5 17 14 20 14C22 14 23.5 15.5 24 17C24.5 15.5 26 14 28 14C31 14 34 16.5 34 20.5C34 28.5 24 34 24 34Z" fill="#D6432B" stroke="#3B2A1E" stroke-width="2"/>
+      </svg>
+      <span class="brand-text">The Five Dollar Farm<small>Owned &amp; Operated by Noah Wood</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="produce.html">Produce</a></li>
+      <li><a href="order.html" class="active">Order</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="section-tight">
+    <div class="container section-head reveal">
+      <span class="eyebrow">Let's get growing</span>
+      <h1>Place an order</h1>
+      <p class="lede">Pick what you'd like below and share how to reach you. I'll follow up to confirm pickup and payment.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container order-layout">
+
+      <form id="order-form" class="order-form panel reveal" novalidate>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="contact">Email or phone number</label>
+          <input type="text" id="contact" name="contact" autocomplete="email" placeholder="you@example.com or (555) 555-5555" required />
+          <span class="hint">This is how I'll reach you to confirm your order.</span>
+        </div>
+
+        <fieldset>
+          <legend>What would you like? ($5 each)</legend>
+          <div id="produce-checkboxes" class="checkbox-grid">
+            <!-- Checkboxes rendered here by script.js from the PRODUCE_ITEMS list -->
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="quantity">Quantities or special requests</label>
+          <textarea id="quantity" name="quantity" placeholder="Example: 2 pints of tomatoes, 1 bundle of cucumbers"></textarea>
+        </div>
+
+        <fieldset>
+          <legend>Pickup or delivery</legend>
+          <div class="radio-row">
+            <label class="radio-item"><input type="radio" name="fulfillment" value="Pickup" checked /> Pickup at the farm stand</label>
+            <label class="radio-item"><input type="radio" name="fulfillment" value="Delivery" /> Local delivery</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Anything else I should know?</label>
+          <textarea id="message" name="message" placeholder="Preferred pickup day, allergies, questions, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send my order</button>
+
+        <div id="form-status" role="status"></div>
+
+      </form>
+
+      <aside class="order-sidebar reveal" style="transition-delay:100ms">
+        <div class="stamp mini-stamp" aria-hidden="true">
+          <span class="price">$5</span>
+        </div>
+        <h3>How ordering works</h3>
+        <ul>
+          <li>Check the <a href="produce.html" style="color:#F2B705;">produce list</a> to see what's ready.</li>
+          <li>Fill out the form with what you'd like.</li>
+          <li>I'll reach out to confirm pickup or delivery.</li>
+          <li>Payment is due when you receive your order — $5 per item, cash or card.</li>
+        </ul>
+        <p style="font-size:0.88rem; color:#f0e4c8;">Thanks for supporting a kid-run farm!</p>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">The Five Dollar Farm</div>
+        <div class="footer-tag">Grown &amp; sold by Noah Wood, age 8</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="produce.html">Produce</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </div>
+    <p class="footer-fine">© 2026 The Five Dollar Farm. Every item, one price, five dollars.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

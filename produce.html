@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Produce List — The Five Dollar Farm</title>
+<meta name="description" content="Everything at The Five Dollar Farm costs $5. See what's currently available." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap container">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#F2B705" stroke="#3B2A1E" stroke-width="2.5"/>
+        <path d="M24 34C24 34 14 28.5 14 20.5C14 16.5 17 14 20 14C22 14 23.5 15.5 24 17C24.5 15.5 26 14 28 14C31 14 34 16.5 34 20.5C34 28.5 24 34 24 34Z" fill="#D6432B" stroke="#3B2A1E" stroke-width="2"/>
+      </svg>
+      <span class="brand-text">The Five Dollar Farm<small>Owned &amp; Operated by Noah Wood</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="produce.html" class="active">Produce</a></li>
+      <li><a href="order.html">Order</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="section-tight">
+    <div class="container section-head reveal">
+      <span class="eyebrow">On the farm right now</span>
+      <h1>The produce list</h1>
+      <p class="lede">Everything below is $5, no matter the size or the crop. Availability changes with the seasons, so check back often.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div id="produce-grid" class="produce-grid">
+        <!-- Produce cards are rendered here by script.js from the PRODUCE_ITEMS list -->
+      </div>
+
+      <div class="menu-note reveal">
+        <strong>A note on availability:</strong> I grow everything myself, so what's ready depends on the weather and the season. If something you want isn't on the list right now, ask on the order form — I might be able to plant it for next time!
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;">
+        <div style="max-width:520px;">
+          <h2>See something you like?</h2>
+          <p class="lede">Fill out the order form and I'll follow up to arrange pickup.</p>
+        </div>
+        <a href="order.html" class="btn btn-secondary">Place an order</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">The Five Dollar Farm</div>
+        <div class="footer-tag">Grown &amp; sold by Noah Wood, age 8</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="produce.html">Produce</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </div>
+    <p class="footer-fine">© 2026 The Five Dollar Farm. Every item, one price, five dollars.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
