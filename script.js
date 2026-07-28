@@ -70,6 +70,65 @@ const PRODUCE_ITEMS = [
 ];
 
 /* -------------------------------------------
+   VIDEOS
+   Edit this array once you have real videos.
+   - For a YouTube video: set embedUrl to the
+     "embed" link, e.g.
+     "https://www.youtube.com/embed/VIDEO_ID"
+   - For your own video file: set fileUrl to the
+     path, e.g. "videos/planting-day.mp4"
+   - Leave both empty and it shows a "coming
+     soon" placeholder card instead.
+------------------------------------------- */
+const VIDEO_ITEMS = [
+  {
+    title: "Meet The Five Dollar Farm",
+    desc: "A quick tour of the farm and how it all got started.",
+    embedUrl: "",
+    fileUrl: ""
+  },
+  {
+    title: "Planting Day",
+    desc: "What it looks like to get seeds in the ground.",
+    embedUrl: "",
+    fileUrl: ""
+  },
+  {
+    title: "Harvest Time",
+    desc: "Picking fresh produce right before it heads to a customer.",
+    embedUrl: "",
+    fileUrl: ""
+  }
+];
+
+/* -------------------------------------------
+   REVIEWS
+   Placeholder reviews — swap in real customer
+   quotes whenever you have them. "rating" is a
+   number from 1-5.
+------------------------------------------- */
+const REVIEWS = [
+  {
+    name: "Placeholder Customer",
+    role: "Neighbor",
+    rating: 5,
+    quote: "This is a placeholder review. Swap it out for a real customer quote once orders start coming in."
+  },
+  {
+    name: "Placeholder Customer",
+    role: "Repeat Buyer",
+    rating: 5,
+    quote: "Another placeholder review. Real feedback about the produce or the ordering experience can go here."
+  },
+  {
+    name: "Placeholder Customer",
+    role: "Local Family",
+    rating: 4,
+    quote: "A third placeholder review, so the layout looks right with three cards. Replace anytime."
+  }
+];
+
+/* -------------------------------------------
    Mobile nav toggle
 ------------------------------------------- */
 function setupNav() {
@@ -157,6 +216,71 @@ function renderOrderCheckboxes() {
 }
 
 /* -------------------------------------------
+   Render video grid (index.html)
+------------------------------------------- */
+function renderVideoGrid() {
+  const grid = document.querySelector("#video-grid");
+  if (!grid) return;
+
+  grid.innerHTML = VIDEO_ITEMS.map((item, i) => {
+    let media;
+    if (item.embedUrl) {
+      media = `
+        <div class="video-frame">
+          <iframe src="${item.embedUrl}" title="${item.title}" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>`;
+    } else if (item.fileUrl) {
+      media = `
+        <div class="video-frame">
+          <video controls preload="metadata" src="${item.fileUrl}"></video>
+        </div>`;
+    } else {
+      media = `
+        <div class="video-frame video-placeholder">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="coming-soon">Video coming soon</span>
+        </div>`;
+    }
+
+    return `
+      <article class="video-card reveal" style="transition-delay:${i * 60}ms">
+        ${media}
+        <h3>${item.title}</h3>
+        <p class="desc">${item.desc}</p>
+      </article>
+    `;
+  }).join("");
+
+  setupReveal();
+}
+
+/* -------------------------------------------
+   Render reviews (index.html)
+------------------------------------------- */
+function renderReviews() {
+  const grid = document.querySelector("#reviews-grid");
+  if (!grid) return;
+
+  grid.innerHTML = REVIEWS.map((r, i) => {
+    const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+    return `
+      <article class="review-card reveal" style="transition-delay:${i * 60}ms">
+        <div class="review-stars" aria-label="${r.rating} out of 5 stars">${stars}</div>
+        <p class="review-quote">"${r.quote}"</p>
+        <div class="review-author">
+          <strong>${r.name}</strong>
+          <span>${r.role}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  setupReveal();
+}
+
+/* -------------------------------------------
    Order form submit handling
    NOTE: This is a starter-level form. It does
    not send data anywhere yet — it just shows a
@@ -210,6 +334,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNav();
   renderProduceGrid();
   renderOrderCheckboxes();
+  renderVideoGrid();
+  renderReviews();
   setupOrderForm();
   setupReveal();
 });
